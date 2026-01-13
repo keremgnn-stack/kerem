@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evrensel Dosya Dönüştürücü</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+
+    <!-- Google Adsense (BURAYA KENDİ ID'NİZİ YAZIN) -->
+    <!-- 
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="material-icons-round">transform</span>
+                <h1>UniConvert</h1>
+            </div>
+            <p class="subtitle">Resim, PDF ve Belgeleri tarayıcınızda dönüştürün.</p>
+        </header>
+
+        <section class="converter-card glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-content">
+                    <span class="material-icons-round icon-upload">cloud_upload</span>
+                    <h3>Dosyaları Buraya Sürükleyin</h3>
+                    <p>veya seçmek için tıklayın</p>
+                    <input type="file" id="file-input" multiple hidden>
+                </div>
+            </div>
+
+            <!-- Settings Area (Hidden initially) -->
+            <div id="settings-area" class="settings-area hidden">
+                <div class="file-info">
+                    <span class="material-icons-round">description</span>
+                    <span id="file-name">ornek.jpg</span>
+                    <span id="file-size" class="badge">2.4 MB</span>
+                </div>
+
+                <div class="controls">
+                    <label for="format-select">Hedef Format:</label>
+                    <select id="format-select">
+                        <option value="png">PNG</option>
+                        <option value="jpg">JPG</option>
+                        <option value="webp">WEBP</option>
+                        <option value="pdf">PDF</option>
+                        <option value="txt" hidden>Metin (Docx'ten)</option>
+                    </select>
+                </div>
+
+                <button id="convert-btn" class="btn-primary">
+                    <span class="material-icons-round">bolt</span>
+                    Dönüştür
+                </button>
+            </div>
+
+            <!-- Result Area -->
+            <div id="result-area" class="result-area hidden">
+                <div class="success-message">
+                    <span class="material-icons-round">check_circle</span>
+                    <p>Dönüşüm Tamamlandı!</p>
+                </div>
+                <div id="preview-container" class="preview-container"></div>
+                <button id="download-btn" class="btn-secondary">
+                    <span class="material-icons-round">download</span>
+                    İndir
+                </button>
+                <button id="reset-btn" class="btn-text">Yeni Dönüştürme</button>
+            </div>
+        </section>
+
+        <!-- Reklam Alanı (Ad Space) -->
+        <div class="ad-container glass-panel">
+            <p class="ad-placeholder-text">Google Ads Alanı (970x90 veya Duyarlı)</p>
+            <!-- Reklam kodunu buraya yapıştıracaksınız -->
+            <!-- <ins class="adsbygoogle" ...></ins> -->
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
